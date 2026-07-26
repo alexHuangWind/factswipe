@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rawUrl",
+          "title",
+          "summary",
+          "verdictCandidate",
+          "category",
+          "difficulty",
+          "imageKeywords",
+          "imageMotif",
+          "misleadingPoints",
+          "tip",
+          "evidence"
+        ],
+        "properties": {
+          "rawUrl": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "verdictCandidate": {
+            "type": "string",
+            "enum": ["real", "fake", "satire", "misleading"]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "politics",
+              "tech",
+              "entertainment",
+              "finance",
+              "health",
+              "history",
+              "ai_image",
+              "society",
+              "science"
+            ]
+          },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "imageKeywords": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": { "type": "string" }
+          },
+          "imageMotif": {
+            "type": "string",
+            "enum": [
+              "ballot",
+              "vote",
+              "government",
+              "court",
+              "gavel",
+              "money",
+              "chart",
+              "bank",
+              "vaccine",
+              "hospital",
+              "virus",
+              "globe",
+              "war",
+              "flag",
+              "satellite",
+              "rocket",
+              "ai_chip",
+              "robot",
+              "screen",
+              "camera",
+              "microphone",
+              "fire",
+              "storm",
+              "trophy",
+              "film",
+              "music",
+              "book",
+              "building",
+              "car",
+              "plane",
+              "ship",
+              "sports_ball",
+              "crowd",
+              "megaphone",
+              "magnifier"
+            ]
+          },
+          "misleadingPoints": { "type": "string" },
+          "tip": { "type": "string" },
+          "evidence": { "type": "string" }
+        }
+      }
+    }
+  }
+}
